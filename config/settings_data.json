@@ -1372,22 +1372,6 @@
       "editorial_slideshow_qb9C7k": {
         "type": "editorial-slideshow",
         "blocks": {
-          "slide_KdctHa": {
-            "type": "slide",
-            "settings": {
-              "desktop_image": "shopify://shop_images/55.jpg",
-              "mobile_image": "shopify://shop_images/56_40735f5c-90a9-4ba7-b223-d4e661bf8429.jpg",
-              "label": "",
-              "heading": "",
-              "text": "",
-              "button_label": "",
-              "button_link": "https://idcult.com/collections/men-blackfriday",
-              "text_position": "bottom-right",
-              "text_color": "#ffffff",
-              "overlay_color": "#000000",
-              "overlay_opacity": 0
-            }
-          },
           "slide_Ywnx3d": {
             "type": "slide",
             "settings": {
@@ -1422,7 +1406,6 @@
           },
           "slide_aYA7x7": {
             "type": "slide",
-            "disabled": true,
             "settings": {
               "desktop_image": "shopify://shop_images/3_66369a35-e5aa-4319-bc11-fada5ad0658f.png",
               "mobile_image": "shopify://shop_images/4_92d44cbf-8d0c-45f7-94d5-8f2b15d52804.png",
@@ -1432,6 +1415,38 @@
               "button_label": "Shop Now",
               "button_link": "https://idcult.com/products/mens-brown-slide-n-go-huarache-slip-on-sandal-id4323",
               "text_position": "bottom-left",
+              "text_color": "#ffffff",
+              "overlay_color": "#000000",
+              "overlay_opacity": 0
+            }
+          },
+          "slide_MhwC8k": {
+            "type": "slide",
+            "settings": {
+              "desktop_image": "shopify://shop_images/11_eaa69446-7db3-4543-b22c-cdf86a6dd88f.png",
+              "mobile_image": "shopify://shop_images/12_c2ee5592-6086-400f-887d-7ce98d6a061f.png",
+              "label": "",
+              "heading": "",
+              "text": "",
+              "button_label": "Shop Now",
+              "button_link": "shopify://products/id1077-black",
+              "text_position": "bottom-left",
+              "text_color": "#ffffff",
+              "overlay_color": "#000000",
+              "overlay_opacity": 0
+            }
+          },
+          "slide_KdctHa": {
+            "type": "slide",
+            "settings": {
+              "desktop_image": "shopify://shop_images/55.jpg",
+              "mobile_image": "shopify://shop_images/56_40735f5c-90a9-4ba7-b223-d4e661bf8429.jpg",
+              "label": "",
+              "heading": "",
+              "text": "",
+              "button_label": "",
+              "button_link": "https://idcult.com/collections/men-blackfriday",
+              "text_position": "bottom-right",
               "text_color": "#ffffff",
               "overlay_color": "#000000",
               "overlay_opacity": 0
@@ -1469,23 +1484,6 @@
               "text_color": "#ffffff",
               "overlay_color": "#000000",
               "overlay_opacity": 20
-            }
-          },
-          "slide_MhwC8k": {
-            "type": "slide",
-            "disabled": true,
-            "settings": {
-              "desktop_image": "shopify://shop_images/11_eaa69446-7db3-4543-b22c-cdf86a6dd88f.png",
-              "mobile_image": "shopify://shop_images/12_c2ee5592-6086-400f-887d-7ce98d6a061f.png",
-              "label": "",
-              "heading": "",
-              "text": "",
-              "button_label": "Shop Now",
-              "button_link": "shopify://products/id1077-black",
-              "text_position": "bottom-left",
-              "text_color": "#ffffff",
-              "overlay_color": "#000000",
-              "overlay_opacity": 0
             }
           },
           "slide_6kY9fC": {
@@ -1609,13 +1607,13 @@
           }
         },
         "block_order": [
-          "slide_KdctHa",
           "slide_Ywnx3d",
           "slide_CtAALB",
           "slide_aYA7x7",
+          "slide_MhwC8k",
+          "slide_KdctHa",
           "slide_rEeydk",
           "slide_yzKnCU",
-          "slide_MhwC8k",
           "slide_6kY9fC",
           "slide_KTGxdq",
           "slide_Cyamqc",
