@@ -8,12 +8,23 @@
       assign has_video = true
     endif
   endif
+
+  assign video_full = false
+  if has_video and section.settings.video_fit == 'full'
+    assign video_full = true
+  endif
+
+  assign video_ratio = section.settings.embed_aspect_ratio | default: '1.7778'
+  if section.settings.shopify_video != blank
+    assign video_ratio = section.settings.shopify_video.aspect_ratio
+  endif
 %}
 
 <section
-  class="trust-media {% if media_position == 'right' %}media-right{% endif %}"
+  class="trust-media {% if media_position == 'right' %}media-right{% endif %} {% if video_full %}video-full{% endif %}"
   id="trust-media-{{ section.id }}"
   style="
+    --video-ratio:{{ video_ratio }};
     padding-top:{{ section.settings.padding_top }}px;
     padding-bottom:{{ section.settings.padding_bottom }}px;
     background:{{ section.settings.section_background }};
@@ -331,6 +342,26 @@
 #trust-media-{{ section.id }} .trust-media__overlay-text p:first-child{
     font-size:14px;
     opacity:.85;
+}
+
+/* ---------- Full video (no crop) ---------- */
+
+#trust-media-{{ section.id }}.video-full .trust-media__wrapper{
+    align-items:center;
+}
+
+#trust-media-{{ section.id }}.video-full .trust-media__media{
+    height:auto;
+    aspect-ratio:var(--video-ratio);
+    background:transparent;
+}
+
+#trust-media-{{ section.id }}.video-full .trust-media__video,
+#trust-media-{{ section.id }}.video-full .trust-media__video-embed,
+#trust-media-{{ section.id }}.video-full .trust-media__video-embed iframe{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
 /* ---------- Sound toggle ---------- */
@@ -701,6 +732,31 @@
         { "value": "right", "label": "Top right" },
         { "value": "left", "label": "Top left" }
       ]
+    },
+    {
+      "type": "select",
+      "id": "video_fit",
+      "label": "Video display",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "Show full video (no crop)" },
+        { "value": "cover", "label": "Fill box (may crop edges)" }
+      ],
+      "info": "Full video sizes the box to the video's own shape and ignores the height settings below."
+    },
+    {
+      "type": "select",
+      "id": "embed_aspect_ratio",
+      "label": "YouTube / Vimeo video shape",
+      "default": "1.7778",
+      "options": [
+        { "value": "1.7778", "label": "Landscape 16:9" },
+        { "value": "1.3333", "label": "Standard 4:3" },
+        { "value": "1", "label": "Square 1:1" },
+        { "value": "0.8", "label": "Portrait 4:5" },
+        { "value": "0.5625", "label": "Vertical 9:16 (Reels / Shorts)" }
+      ],
+      "info": "Only for YouTube/Vimeo links. Uploaded videos detect their shape automatically."
     },
     {
       "type": "textarea",
