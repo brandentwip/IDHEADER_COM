@@ -2,6 +2,12 @@
   assign media_height = section.settings.desktop_height
   assign mobile_height = section.settings.mobile_height
   assign media_position = section.settings.media_position
+  assign has_video = false
+  if section.settings.media_type == 'video'
+    if section.settings.shopify_video != blank or section.settings.video_url != blank
+      assign has_video = true
+    endif
+  endif
 %}
 
 <section
@@ -28,15 +34,48 @@
               autoplay: section.settings.autoplay,
               loop: section.settings.loop,
               muted: true,
+              playsinline: true,
               controls: false,
               class: 'trust-media__video'
           }}
         {% elsif section.settings.video_url != blank %}
-          <div class="trust-media__video-embed">
-            {{
-              section.settings.video_url
-              | external_video_tag: autoplay: section.settings.autoplay, loop: section.settings.loop, muted: true, controls: false
-            }}
+          {% liquid
+            assign ext_autoplay = 0
+            if section.settings.autoplay
+              assign ext_autoplay = 1
+            endif
+            assign ext_loop = 0
+            if section.settings.loop
+              assign ext_loop = 1
+            endif
+          %}
+          <div class="trust-media__video-embed" data-provider="{{ section.settings.video_url.type }}">
+            {% if section.settings.video_url.type == 'youtube' %}
+              {{
+                section.settings.video_url
+                | external_video_url:
+                  autoplay: ext_autoplay,
+                  loop: ext_loop,
+                  playlist: section.settings.video_url.id,
+                  mute: 1,
+                  controls: 0,
+                  playsinline: 1,
+                  rel: 0,
+                  enablejsapi: 1
+                | external_video_tag
+              }}
+            {% else %}
+              {{
+                section.settings.video_url
+                | external_video_url:
+                  autoplay: ext_autoplay,
+                  loop: ext_loop,
+                  muted: 1,
+                  controls: 0,
+                  playsinline: 1
+                | external_video_tag
+              }}
+            {% endif %}
           </div>
         {% elsif section.settings.poster_image != blank %}
           {{
@@ -79,6 +118,28 @@
         >
           {{ section.settings.overlay_heading }}
         </div>
+      {% endif %}
+
+      {% if has_video and section.settings.show_sound_toggle %}
+        <button
+          type="button"
+          class="trust-media__sound-toggle trust-media__sound-toggle--{{ section.settings.sound_toggle_position }}"
+          aria-label="Turn sound on"
+          aria-pressed="false"
+          data-sound-toggle
+        >
+          <svg class="trust-media__sound-icon trust-media__sound-icon--off" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9h3.5L12 5v14l-4.5-4H4V9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="trust-media__sound-icon trust-media__sound-icon--on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9h3.5L12 5v14l-4.5-4H4V9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          {% if section.settings.sound_toggle_label %}
+            <span class="trust-media__sound-label" data-sound-label>Sound on</span>
+          {% endif %}
+        </button>
       {% endif %}
 
     </div>
@@ -272,6 +333,53 @@
     opacity:.85;
 }
 
+/* ---------- Sound toggle ---------- */
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle{
+    position:absolute;
+    top:20px;
+    z-index:3;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-width:44px;
+    height:44px;
+    padding:0 12px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;
+    background:rgba(0,0,0,.45);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    color:#fff;
+    font:inherit;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+}
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle--right{ right:20px; }
+#trust-media-{{ section.id }} .trust-media__sound-toggle--left{ left:20px; }
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle:hover{
+    background:rgba(0,0,0,.65);
+}
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle:active{
+    transform:scale(.96);
+}
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle:focus-visible{
+    outline:2px solid #fff;
+    outline-offset:3px;
+}
+
+#trust-media-{{ section.id }} .trust-media__sound-icon--on{ display:none; }
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle[aria-pressed="true"] .trust-media__sound-icon--on{ display:block; }
+#trust-media-{{ section.id }} .trust-media__sound-toggle[aria-pressed="true"] .trust-media__sound-icon--off{ display:none; }
+
 /* ---------- Content ---------- */
 
 #trust-media-{{ section.id }} .trust-media__content{
@@ -421,6 +529,15 @@
     font-size:12px;
 }
 
+#trust-media-{{ section.id }} .trust-media__sound-toggle{
+    top:14px;
+    height:40px;
+    min-width:40px;
+}
+
+#trust-media-{{ section.id }} .trust-media__sound-toggle--right{ right:14px; }
+#trust-media-{{ section.id }} .trust-media__sound-toggle--left{ left:14px; }
+
 }
 
 @media screen and (max-width:479px){
@@ -436,6 +553,74 @@
 }
 
 </style>
+
+{% if has_video and section.settings.show_sound_toggle %}
+<script>
+  (function () {
+    var root = document.getElementById('trust-media-{{ section.id }}');
+    if (!root) return;
+
+    var btn = root.querySelector('[data-sound-toggle]');
+    if (!btn) return;
+
+    var label = btn.querySelector('[data-sound-label]');
+    var video = root.querySelector('.trust-media__media video');
+    var embed = root.querySelector('.trust-media__video-embed');
+    var iframe = embed ? embed.querySelector('iframe') : null;
+    var provider = embed ? embed.getAttribute('data-provider') : null;
+    var soundOn = false;
+
+    function postToIframe(payload) {
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(JSON.stringify(payload), '*');
+    }
+
+    function setSound(on) {
+      soundOn = on;
+
+      if (video) {
+        video.muted = !on;
+        if (on) {
+          video.volume = 1;
+          if (video.paused) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        }
+      } else if (iframe && provider === 'youtube') {
+        if (on) {
+          postToIframe({ event: 'command', func: 'unMute', args: [] });
+          postToIframe({ event: 'command', func: 'setVolume', args: [100] });
+          postToIframe({ event: 'command', func: 'playVideo', args: [] });
+        } else {
+          postToIframe({ event: 'command', func: 'mute', args: [] });
+        }
+      } else if (iframe && provider === 'vimeo') {
+        postToIframe({ method: 'setMuted', value: !on });
+        postToIframe({ method: 'setVolume', value: on ? 1 : 0 });
+        if (on) postToIframe({ method: 'play' });
+      }
+
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Mute sound' : 'Turn sound on');
+      if (label) label.textContent = on ? 'Mute' : 'Sound on';
+    }
+
+    btn.addEventListener('click', function () {
+      setSound(!soundOn);
+    });
+
+    // Mute again when the video scrolls out of view, so sound never plays off-screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting && soundOn) setSound(false);
+        });
+      }, { threshold: 0.25 }).observe(root.querySelector('.trust-media__media'));
+    }
+  })();
+</script>
+{% endif %}
 
 
 {% schema %}
@@ -493,6 +678,29 @@
       "id": "loop",
       "label": "Loop Video",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sound_toggle",
+      "label": "Show sound on/off button",
+      "info": "Video always starts muted (browsers block autoplay with sound). Visitors can tap to turn sound on.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sound_toggle_label",
+      "label": "Show text next to sound icon",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "sound_toggle_position",
+      "label": "Sound button position",
+      "default": "right",
+      "options": [
+        { "value": "right", "label": "Top right" },
+        { "value": "left", "label": "Top left" }
+      ]
     },
     {
       "type": "textarea",
