@@ -54,7 +54,7 @@
           %}
 
           <div
-            class="editorial-banner__slide {% if forloop.first %}active{% endif %} position-{{ text_position }} {% if block.settings.desktop_video != blank %}has-desktop-video{% endif %} {% if block.settings.mobile_video != blank %}has-mobile-video{% endif %}"
+            class="editorial-banner__slide {% if forloop.first %}active{% endif %} position-{{ text_position }}"
             data-slide-index="{{ forloop.index0 }}"
             {{ block.shopify_attributes }}
           >
@@ -65,44 +65,16 @@
 
             <div class="editorial-banner__image-wrapper">
 
-              {% if block.settings.desktop_video != blank %}
-                <div class="editorial-banner__media editorial-banner__media--desktop-video">
-                  {{
-                    block.settings.desktop_video
-                    | video_tag:
-                      autoplay: true,
-                      loop: true,
-                      muted: true,
-                      controls: false,
-                      playsinline: true,
-                      class: 'editorial-banner__video'
-                  }}
-                </div>
-              {% endif %}
+              {% if block.settings.desktop_image != blank %}
+                <picture>
 
-              {% if block.settings.mobile_video != blank %}
-                <div class="editorial-banner__media editorial-banner__media--mobile-video">
-                  {{
-                    block.settings.mobile_video
-                    | video_tag:
-                      autoplay: true,
-                      loop: true,
-                      muted: true,
-                      controls: false,
-                      playsinline: true,
-                      class: 'editorial-banner__video'
-                  }}
-                </div>
-              {% endif %}
+                  {% if block.settings.mobile_image != blank %}
+                    <source
+                      media="(max-width:749px)"
+                      srcset="{{ block.settings.mobile_image | image_url: width:900 }}"
+                    >
+                  {% endif %}
 
-              <picture class="editorial-banner__media editorial-banner__media--image">
-                {% if block.settings.mobile_image != blank %}
-                  <source
-                    media="(max-width:749px)"
-                    srcset="{{ block.settings.mobile_image | image_url: width:900 }}"
-                  >
-                {% endif %}
-                {% if block.settings.desktop_image != blank %}
                   {{
                     block.settings.desktop_image
                     | image_url: width:2200
@@ -111,10 +83,11 @@
                       widths: '550,750,1100,1500,1800,2200',
                       class: 'editorial-banner__image'
                   }}
-                {% else %}
-                  {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                {% endif %}
-              </picture>
+
+                </picture>
+              {% else %}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
 
               <div
                 class="editorial-banner__overlay"
@@ -134,7 +107,7 @@
                       style="color:{{ block.settings.text_color }}"
                     >
                       {{ block.settings.label }}
-                    </div>
+                    </div>z
                   {% endif %}
 
                   {% if block.settings.heading != blank %}
@@ -325,45 +298,6 @@
     display:block;
     object-fit:cover;
     transition:transform .7s ease;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    display:block;
-    object-fit:cover;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__media--desktop-video{
-    display:block;
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__media--mobile-video{
-    display:none;
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__media--image{
-    display:block;
-    width:100%;
-    height:100%;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--image{
-    display:none;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--desktop-video{
-    display:block;
 }
 
 #editorial-banner-{{ section.id }} .editorial-banner__overlay{
@@ -588,51 +522,11 @@
 #editorial-banner-{{ section.id }} .editorial-banner__image{
     height:auto;
 }
-
-/* Give video slides an intrinsic height when using Adapt to Image. */
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__image-wrapper{
-    height:auto;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--desktop-video{
-    position:relative;
-    inset:auto;
-    width:100%;
-    height:auto;
-    aspect-ratio:16 / 9;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-}
 {% endif %}
 
 /* ---------- Mobile ---------- */
 
 @media screen and (max-width:749px){
-
-#editorial-banner-{{ section.id }} .editorial-banner__media--desktop-video{
-    display:none;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__media--mobile-video{
-    display:none;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--image{
-    display:block;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__media--image{
-    display:none;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__media--mobile-video{
-    display:block;
-}
 
 #editorial-banner-{{ section.id }} .editorial-banner__slides{
     height:var(--mobile-height);
@@ -654,26 +548,6 @@
 
 #editorial-banner-{{ section.id }} .editorial-banner__image{
     height:auto;
-}
-
-/* Keep mobile video slides visible when Mobile Height is Adapt to Image. */
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__image-wrapper{
-    height:auto;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__media--mobile-video{
-    position:relative;
-    inset:auto;
-    width:100%;
-    height:auto;
-    aspect-ratio:9 / 16;
-}
-
-#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
 }
 {% endif %}
 
@@ -1014,23 +888,7 @@
       "settings": [
         {
           "type": "header",
-          "content": "Media"
-        },
-        {
-          "type": "video",
-          "id": "desktop_video",
-          "label": "Desktop Video (optional)",
-          "info": "Displayed on desktop when selected. Otherwise, the desktop image is used."
-        },
-        {
-          "type": "video",
-          "id": "mobile_video",
-          "label": "Mobile Video (optional)",
-          "info": "Displayed on mobile when selected. Otherwise, the mobile image or desktop image is used."
-        },
-        {
-          "type": "header",
-          "content": "Fallback Images"
+          "content": "Images"
         },
         {
           "type": "image_picker",
