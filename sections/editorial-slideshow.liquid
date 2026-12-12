@@ -340,12 +340,16 @@
     display:block;
     position:absolute;
     inset:0;
+    width:100%;
+    height:100%;
 }
 
 #editorial-banner-{{ section.id }} .editorial-banner__media--mobile-video{
     display:none;
     position:absolute;
     inset:0;
+    width:100%;
+    height:100%;
 }
 
 #editorial-banner-{{ section.id }} .editorial-banner__media--image{
@@ -584,6 +588,26 @@
 #editorial-banner-{{ section.id }} .editorial-banner__image{
     height:auto;
 }
+
+/* Give video slides an intrinsic height when using Adapt to Image. */
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__image-wrapper{
+    height:auto;
+}
+
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--desktop-video{
+    position:relative;
+    inset:auto;
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+}
+
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
 {% endif %}
 
 /* ---------- Mobile ---------- */
@@ -630,6 +654,26 @@
 
 #editorial-banner-{{ section.id }} .editorial-banner__image{
     height:auto;
+}
+
+/* Keep mobile video slides visible when Mobile Height is Adapt to Image. */
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__image-wrapper{
+    height:auto;
+}
+
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__media--mobile-video{
+    position:relative;
+    inset:auto;
+    width:100%;
+    height:auto;
+    aspect-ratio:9 / 16;
+}
+
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-mobile-video .editorial-banner__video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
 }
 {% endif %}
 
