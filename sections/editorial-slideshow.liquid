@@ -613,8 +613,9 @@
 
 @media screen and (max-width:749px){
 
-#editorial-banner-{{ section.id }} .editorial-banner__media--desktop-video{
-    display:none;
+/* Explicitly override the more-specific desktop video visibility rule. */
+#editorial-banner-{{ section.id }} .editorial-banner__slide.has-desktop-video .editorial-banner__media--desktop-video{
+    display:none !important;
 }
 
 #editorial-banner-{{ section.id }} .editorial-banner__media--mobile-video{
