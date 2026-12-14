@@ -1409,8 +1409,6 @@
             "settings": {
               "desktop_video": "shopify://files/videos/1.mp4",
               "mobile_video": "shopify://files/videos/Mobile Versions.mp4",
-              "desktop_image": "shopify://shop_images/editorial-banner-desktop.gif",
-              "mobile_image": "shopify://shop_images/editorial-banner-mobile.gif",
               "label": "",
               "heading": "",
               "text": "",
