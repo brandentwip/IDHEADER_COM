@@ -1,3 +1,70 @@
+<style>
+  /* Store locator: one continuous responsive card grid */
+  .store_page .default-store {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .store_page .store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .store_page .store-grid > .column {
+    display: flex;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    float: none;
+  }
+
+  .store_page .store-grid .store-details {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    border-radius: 8px;
+    padding: 30px 20px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .store_page .store-grid .store-details > p {
+    width: 100%;
+    margin: 12px 0 0;
+    line-height: 1.55;
+  }
+
+  .store_page .store-grid .store-details > div:first-child {
+    min-height: 32px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .store_page .store-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .store_page .store-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .store_page .store-grid .store-details {
+      min-height: 0;
+      padding: 24px 18px !important;
+    }
+  }
+</style>
+
 <div class="store_page">
   <h1>Store location</h1>
   <p>Available at 1996 Stores across India</p>
@@ -91,7 +158,7 @@
     </div>
   </div>
   <div class="default-store">
-    <div class="row">
+    <div class="store-grid">
       <div class="column">
         <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
           <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
@@ -110,8 +177,7 @@
           <p><a href="https://maps.app.goo.gl/ZLEoMjhLJuT1JV6f6" class="direction" target="_blank">Get Direction</a></p>
         </div>
       </div>
-
-     <div class="column">
+      <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
           <img
@@ -133,8 +199,6 @@ Daulatabad Road</p>
         </p>
       </div>
     </div>
-      
-    <div class="row">
       <div class="column">
         <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
           <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
@@ -162,23 +226,6 @@ Daulatabad Road</p>
           </p>
         </div>
       </div>
-
-      {% comment %} <div class="column">
-        <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
-          <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
-            <img
-              src="https://cdn.shopify.com/s/files/1/0636/5128/3192/files/ID_Logo_-blk.png?v=1746783895"
-              alt="ID Logo"
-              style="height: 25px;"
-            >
-            <h4 style="margin: 0;">exclusive store</h4>
-          </div>
-          <p>Shop no. 4, Ground Floor, Rakshak Plaza, Plot no. 626/1, Dayanand Colony, Gurgaon Village, Gurgaon-122001.</p>
-          <p><a href="tel:9217123637" class="la-phone">9217123637</a></p>
-          <p><a href="https://maps.app.goo.gl/SSzkc63SpDPRR4V47" class="direction" target="_blank">Get Direction</a></p>
-        </div>
-      </div> {% endcomment %}
-
       <div class="column">
         <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
           <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
@@ -211,11 +258,7 @@ Daulatabad Road</p>
           <p><a href="https://maps.app.goo.gl/AuQjLNP3GbL5BhoU7" class="direction" target="_blank">Get Direction</a></p>
         </div>
       </div>
-
-      
-
-
-    <div class="column">
+      <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
           <img
@@ -233,10 +276,7 @@ Daulatabad Road</p>
         <p><a href="https://maps.app.goo.gl/5vy82CTPAjrTFsz46" class="direction" target="_blank">Get Direction</a></p>
       </div>
     </div>
-
-
-
-     <div class="column">
+      <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
           <img
@@ -254,11 +294,7 @@ Daulatabad Road</p>
         <p><a href="https://maps.app.goo.gl/Tg1icygLFn6rLjYm6" class="direction" target="_blank">Get Direction</a></p>
       </div>
     </div>
-
-
-
-
-     <div class="column">
+      <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
           <img
@@ -276,10 +312,7 @@ Daulatabad Road</p>
         <p><a href="https://maps.app.goo.gl/6GFbJqys56zdBQ436" class="direction" target="_blank">Get Direction</a></p>
       </div>
     </div>
-
-
-  
-    <div class="column">
+      <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
           <img
@@ -297,9 +330,6 @@ Daulatabad Road</p>
           <p><a href="https://maps.app.goo.gl/o5qgHdU13mABikQ1A" class="direction" target="_blank"> Get Direction </a></p>
       </div>
     </div>
-
-
-
       <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
@@ -322,13 +352,6 @@ Bathinda - 151001 (PUNJAB)
           <p><a href="https://maps.app.goo.gl/2p9ns3yuUe1FCKyk9" class="direction" target="_blank"> Get Direction </a></p>
       </div>
     </div>
-    
-    
-
-
-   
-
-
       <div class="column">
       <div class="store-details" style="background-color: #ffd747;padding: 30px 20px;">
         <div style="display: flex; align-items: center; gap: 5px; justify-content: center;">
@@ -352,14 +375,6 @@ Gurugram- 122009</p>
         </p>
       </div>
     </div>
-
-
-
-     
-
-
-
-
     </div>
   </div>
 
