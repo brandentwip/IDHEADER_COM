@@ -1372,6 +1372,22 @@
       "editorial_slideshow_qb9C7k": {
         "type": "editorial-slideshow",
         "blocks": {
+          "slide_KdctHa": {
+            "type": "slide",
+            "settings": {
+              "desktop_image": "shopify://shop_images/Copy_of_desktop.jpg",
+              "mobile_image": "shopify://shop_images/Copy_of_mobile_version.jpg",
+              "label": "",
+              "heading": "",
+              "text": "",
+              "button_label": "",
+              "button_link": "shopify://collections/christmas-sale",
+              "text_position": "bottom-right",
+              "text_color": "#ffffff",
+              "overlay_color": "#000000",
+              "overlay_opacity": 0
+            }
+          },
           "slide_Ywnx3d": {
             "type": "slide",
             "settings": {
@@ -1431,22 +1447,6 @@
               "button_label": "",
               "button_link": "",
               "text_position": "bottom-left",
-              "text_color": "#ffffff",
-              "overlay_color": "#000000",
-              "overlay_opacity": 0
-            }
-          },
-          "slide_KdctHa": {
-            "type": "slide",
-            "settings": {
-              "desktop_image": "shopify://shop_images/Copy_of_desktop.jpg",
-              "mobile_image": "shopify://shop_images/Copy_of_mobile_version.jpg",
-              "label": "",
-              "heading": "",
-              "text": "",
-              "button_label": "",
-              "button_link": "https://idcult.com/collections/men-blackfriday",
-              "text_position": "bottom-right",
               "text_color": "#ffffff",
               "overlay_color": "#000000",
               "overlay_opacity": 0
@@ -1607,11 +1607,11 @@
           }
         },
         "block_order": [
+          "slide_KdctHa",
           "slide_Ywnx3d",
           "slide_CtAALB",
           "slide_aYA7x7",
           "slide_MhwC8k",
-          "slide_KdctHa",
           "slide_rEeydk",
           "slide_yzKnCU",
           "slide_6kY9fC",
