@@ -77,7 +77,7 @@
 {% assign next_row_image_index = 0 %}
 
 {% comment %} ---------- COLLECTION IMAGE BANNER ---------- {% endcomment %}
-{% assign banner_collections = 'men-blackfriday,women-blackfriday' | split: ',' %}
+{% assign banner_collections = 'men-eoss,women-blackfriday' | split: ',' %}
 
 {% if collection.image != blank and banner_collections contains collection.handle %}
   {% assign collection_banner_alt = collection.image.alt | default: collection.title %}
