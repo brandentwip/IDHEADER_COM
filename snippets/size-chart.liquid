@@ -1,0 +1,121 @@
+<button type="button" class="id-size-link" id="SizeChartLink-{{ section_id }}" hidden>Size Chart</button>
+
+<dialog class="id-size-modal" id="SizeChartModal-{{ section_id }}" aria-label="Shoe size chart">
+  <button type="button" class="id-size-close" aria-label="Close size chart">&times;</button>
+  <div class="id-size-scroll">
+    <img
+      src="{{ 'shoe-size-chart.png' | file_url }}"
+      alt="Shoe size conversion chart for women, men and kids"
+      width="1536"
+      height="1024"
+      loading="lazy"
+    >
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var section = document.getElementById('ProductSection-{{ section_id }}');
+  var link = document.getElementById('SizeChartLink-{{ section_id }}');
+  var modal = document.getElementById('SizeChartModal-{{ section_id }}');
+  if (!section || !link || !modal) return;
+
+  /* Find the "Size" heading and put the link on the same line */
+  var labels = section.querySelectorAll('.variant__label, .product-single__form label, .product-single__form legend');
+  var label = Array.prototype.find.call(labels, function (el) {
+    return /^\s*size\s*:?\s*$/i.test(el.textContent);
+  });
+  if (!label) return;
+
+  var row = document.createElement('div');
+  row.className = 'id-size-row';
+  label.parentNode.insertBefore(row, label);
+  row.appendChild(label);
+  row.appendChild(link);
+  link.hidden = false;
+
+  link.addEventListener('click', function () {
+    modal.classList.remove('is-zoomed');
+    modal.showModal();
+  });
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal || event.target.closest('.id-size-close')) {
+      modal.close();
+    } else if (event.target.tagName === 'IMG') {
+      modal.classList.toggle('is-zoomed');
+    }
+  });
+})();
+</script>
+
+<style>
+.id-size-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.id-size-link {
+  margin: 0 0 0 auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #111;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.id-size-modal {
+  width: min(960px, 94vw);
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 44px 10px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.id-size-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.id-size-scroll {
+  max-height: calc(92vh - 54px);
+  overflow: auto;
+}
+
+.id-size-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.id-size-modal.is-zoomed img {
+  width: 220%;
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.id-size-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #111;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+</style>
