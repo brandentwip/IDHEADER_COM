@@ -385,6 +385,7 @@
                <p style="color: green; font-size: 12px;">Additional 5% off on prepaid orders</p>
                <p style="color: green; font-size: 12px;"> 5% off for new customers use code  WELCOME5</p>
               {%- render 'product-form', section_id: section_id, product: product, current_variant: current_variant -%}
+              {% render 'size-chart', section_id: section_id %}
               <div class="product-service-highlights">
                 
 
@@ -1166,4 +1167,4 @@ button.btn.product__form--add-to-cart.btn.btn--secondary-accent.button.button--f
         {%- render 'product-additional-content', product: product, section_id: section_id -%}
       {%- endif -%}
     </div>
-  </div>  
+  </div>
