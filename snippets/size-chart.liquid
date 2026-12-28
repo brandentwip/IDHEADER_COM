@@ -20,19 +20,38 @@
   var modal = document.getElementById('SizeChartModal-{{ section_id }}');
   if (!section || !link || !modal) return;
 
-  /* Find the "Size" heading and put the link on the same line */
-  var labels = section.querySelectorAll('.variant__label, .product-single__form label, .product-single__form legend');
-  var label = Array.prototype.find.call(labels, function (el) {
-    return /^\s*size\s*:?\s*$/i.test(el.textContent);
-  });
-  if (!label) return;
-
-  var row = document.createElement('div');
-  row.className = 'id-size-row';
-  label.parentNode.insertBefore(row, label);
-  row.appendChild(label);
-  row.appendChild(link);
+  /* Show the link straight away, above the buy buttons */
+  var anchor = section.querySelector('.product-single__form') || modal;
+  anchor.parentNode.insertBefore(link, anchor);
   link.hidden = false;
+
+  /* Then move it onto the "Size" heading line, even if that loads late */
+  var isSize = function (text) { return /^\s*size\s*:?\s*$/i.test(text); };
+
+  function place() {
+    var current = link.parentNode;
+    if (current.classList.contains('id-size-row') && current.getClientRects().length) return;
+
+    var heading = Array.prototype.find.call(section.querySelectorAll('label, legend, span, div, p, h2, h3, h4, h5, h6'), function (el) {
+      var ownText = Array.prototype.map.call(el.childNodes, function (node) {
+        return node.nodeType === 3 ? node.textContent : '';
+      }).join('');
+      return isSize(ownText) && el.getClientRects().length && el.offsetWidth > 1;
+    });
+    if (!heading) return;
+
+    while (heading.parentNode !== section && heading.parentNode.tagName !== 'FORM' && isSize(heading.parentNode.textContent)) {
+      heading = heading.parentNode;
+    }
+
+    if (current.classList.contains('id-size-row')) current.classList.remove('id-size-row');
+    heading.classList.add('id-size-row');
+    heading.appendChild(link);
+  }
+
+  place();
+  window.addEventListener('load', place);
+  new MutationObserver(place).observe(section, { childList: true, subtree: true });
 
   link.addEventListener('click', function () {
     modal.classList.remove('is-zoomed');
@@ -51,14 +70,18 @@
 
 <style>
 .id-size-row {
-  display: flex;
+  display: flex !important;
+  width: 100%;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
 .id-size-link {
+  display: block;
   margin: 0 0 0 auto;
+  text-transform: none;
+  letter-spacing: normal;
   padding: 0;
   background: none;
   border: 0;
