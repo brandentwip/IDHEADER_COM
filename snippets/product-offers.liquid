@@ -1,40 +1,52 @@
-
 <div class="id-product-offers">
 
   <!-- OFFER 1: FREE WALLET -->
   <div class="id-product-offer">
 
-    <div class="id-product-offer-icon">
+    <div class="id-offer-image">
       <img
         src="https://cdn.shopify.com/s/files/1/0636/5128/3192/files/Wallet-002.jpg?v=1716966995"
-        alt="Free Wallet"
+        alt="Free Leather Wallet"
         loading="lazy"
       >
     </div>
 
-    <div class="id-product-offer-content">
-      <strong>Shop for Rs.3499 or above</strong>
-      <span>-</span>
-      <span>Get a <strong>FREE Leather Wallet*</strong></span>
+    <div class="id-offer-content">
+      <span class="id-offer-title">SHOP FOR<br>₹ 3,499 &amp; ABOVE</span>
+      <span class="id-offer-badge">GET A FREE</span>
+      <span class="id-offer-item">Leather Wallet</span>
+    </div>
+
+    <div class="id-offer-worth">
+      <span class="id-offer-title">WORTH</span>
+      <span class="id-offer-price">₹ 1285</span>
     </div>
 
   </div>
 
-  <!-- OFFER 2: FREE SHOE TRAVEL BAG -->
+  <!-- OFFER 2: WALLET + SHOE TRAVEL BAG -->
   <div class="id-product-offer">
 
-    <div class="id-product-offer-icon">
+    <div class="id-offer-image">
+      <!-- Replace with your combined wallet + bag image -->
       <img
-        src="https://cdn.shopify.com/s/files/1/0636/5128/3192/files/image_ccb942c1-a66c-4e3e-9a09-4e9f29416767.png?v=1795599233"
-        alt="Free Shoe Travel Bag"
+        src="https://cdn.shopify.com/s/files/1/0636/5128/3192/files/wallet-shoe-bag-transparent.png?v=1798439291"
+        alt="Free Leather Wallet and Shoe Travel Bag"
         loading="lazy"
       >
     </div>
 
-    <div class="id-product-offer-content">
-      <strong>ORDER ABOVE ₹4,999</strong>
-      <span>-</span>
-      <span>Get a <strong>FREE Shoe Travel Bag*</strong></span>
+    <div class="id-offer-content">
+      <span class="id-offer-title">SHOP FOR<br>₹ 4,999 &amp; ABOVE</span>
+      <span class="id-offer-badge">GET BOTH FREE</span>
+      <span class="id-offer-item id-offer-item--small">Leather Wallet + Shoe Travel Bag</span>
+    </div>
+
+    <div class="id-offer-worth">
+      <span class="id-offer-title">WORTH</span>
+      <span class="id-offer-price">₹ 1285 + ₹ 1285</span>
+      <span class="id-offer-total-label">TOTAL GIFT WORTH</span>
+      <span class="id-offer-total">₹ 2,570</span>
     </div>
 
   </div>
@@ -43,70 +55,127 @@
 
 <style>
 
-/* PRODUCT OFFERS */
+/* BOX */
 
 .id-product-offers {
+  container-type: inline-size;
   width: 100%;
   margin: 22px 0 24px;
-  padding: 14px 18px;
-  background: #f7f7f7;
-  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: #111;
+}
+
+.id-product-offers * {
   box-sizing: border-box;
 }
 
-/* INDIVIDUAL OFFER */
+/* ROW: image | offer | worth */
 
 .id-product-offer {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr) 32%;
+  padding: 8px 0;
 }
-
-/* SEPARATOR */
 
 .id-product-offer + .id-product-offer {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #e7e7e7;
+  border-top: 1px solid #dcdcdc;
 }
 
-/* OFFER IMAGE */
+/* IMAGE */
 
-.id-product-offer-icon {
-  width: 60px;
-  height: 68px;
-  min-width: 38px;
+.id-offer-image {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  border-radius: 4px;
+  padding: 4px 6px;
 }
 
-.id-product-offer-icon img {
-  width: 100%;
-  height: 100%;
+.id-offer-image img {
   display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80px;
   object-fit: contain;
 }
 
-/* OFFER TEXT */
+/* TEXT COLUMNS */
 
-.id-product-offer-content {
+.id-offer-content,
+.id-offer-worth {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #111;
-  font-weight: 400;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid #dcdcdc;
+  line-height: 1.25;
 }
 
-.id-product-offer-content strong {
+.id-offer-content {
+  align-items: flex-start;
+  padding: 2px 8px 2px 3.5cqw;
+}
+
+.id-offer-worth {
+  align-items: center;
+  text-align: center;
+  padding: 2px 4px;
+}
+
+/* TYPE (px line is the fallback, clamp scales with the box) */
+
+.id-offer-title {
+  font-size: 12px;
+  font-size: clamp(11px, 3.3cqw, 17px);
   font-weight: 700;
+}
+
+.id-offer-badge,
+.id-offer-total {
+  display: inline-block;
+  background: #ffcb05;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.id-offer-badge {
+  margin: 2px 0;
+  padding: 0 3px;
+  font-size: 12px;
+  font-size: clamp(11px, 3.3cqw, 17px);
+}
+
+.id-offer-item {
+  font-size: 11px;
+  font-size: clamp(10px, 3cqw, 15px);
+  font-weight: 600;
+}
+
+.id-offer-item--small {
+  font-size: 9px;
+  font-size: clamp(9px, 2.3cqw, 12px);
+  font-weight: 500;
+}
+
+.id-offer-price {
+  font-size: 12px;
+  font-size: clamp(11px, 3.4cqw, 17px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.id-offer-total-label {
+  font-size: 9px;
+  font-size: clamp(8.5px, 2.3cqw, 12px);
+  font-weight: 700;
+}
+
+.id-offer-total {
+  margin-top: 2px;
+  padding: 0 7px;
+  font-size: 17px;
+  font-size: clamp(16px, 5cqw, 25px);
 }
 
 /* MOBILE */
@@ -115,43 +184,6 @@
 
   .id-product-offers {
     margin: 18px 0 22px;
-    padding: 13px 14px;
-    border-radius: 6px;
-  }
-
-  .id-product-offer {
-    gap: 9px;
-  }
-
-  .id-product-offer + .id-product-offer {
-    margin-top: 10px;
-    padding-top: 10px;
-  }
-
-  .id-product-offer-icon {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-  }
-
-  .id-product-offer-content {
-    font-size: 11px;
-    line-height: 1.45;
-    gap: 5px;
-  }
-
-}
-
-/* VERY SMALL PHONES */
-
-@media screen and (max-width: 380px) {
-
-  .id-product-offers {
-    padding: 12px;
-  }
-
-  .id-product-offer-content {
-    font-size: 10.5px;
   }
 
 }
