@@ -1,0 +1,135 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-template",
+      "custom_css": [
+        "@media only screen and (max-width: 768px) {variant-swatch-king div.swatch-preset-30037 .star-set-btn {min-width: 100px; line-height: 16.8px; } .offer-badge-outline li {font-size: 1rem; font-weight: 500; margin: 6px 0; line-height: 2; }}",
+        "@media only screen and (min-width: 768px) {.product-single__description.rte {text-align: left; padding-left: 8%; }}",
+        ".product__quantity {margin-bottom: 0px;}",
+        ".rivyo-main-widget-«r0» {padding: 20px !important;}"
+      ],
+      "settings": {
+        "description_style": "default",
+        "social_enable": false,
+        "image_position": "left",
+        "image_size": "medium",
+        "thumbnail_position": "below",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
+    "story": {
+      "type": "product-story",
+      "settings": {}
+    },
+    "comparison": {
+      "type": "Comparison-table",
+      "blocks": {
+        "compAUPWBz": {
+          "type": "comparison",
+          "settings": {
+            "left_text": "GENUINE LEATHER &\nHIGH QUALITY MATERIALS",
+            "right_text": "SYNTHETIC OR BLENDED\nMATERIALS"
+          }
+        },
+        "compbJbBhx": {
+          "type": "comparison",
+          "settings": {
+            "left_text": "ANTI BACTERIAL \nCOATING - NODR",
+            "right_text": "NO ODOUR OR \nHYGIENE TREATMENT"
+          }
+        },
+        "compQFe7aE": {
+          "type": "comparison",
+          "settings": {
+            "left_text": "56 AIR POCKET SOLES \nULTRA HD BOUNCE BACK \nCUSHION",
+            "right_text": "BASIC FOAM INSOLE"
+          }
+        },
+        "compEKPp8R": {
+          "type": "comparison",
+          "settings": {
+            "left_text": "ORIGINAL INDIAN DESIGN \nLANGUAGE",
+            "right_text": "GENERIC SILHOUETTES"
+          }
+        },
+        "compnQnRrT": {
+          "type": "comparison",
+          "settings": {
+            "left_text": "RETURN / EXCHANGE SUPPORT",
+            "right_text": "RIGID RETURN POLICIES"
+          }
+        }
+      },
+      "block_order": [
+        "compAUPWBz",
+        "compbJbBhx",
+        "compQFe7aE",
+        "compEKPp8R",
+        "compnQnRrT"
+      ],
+      "settings": {
+        "heading": "Comparing With Others?",
+        "heading_size": 40,
+        "heading_mobile_size": 38,
+        "real_shoe": "shopify://shop_images/shoe-leather-half.png",
+        "outline_shoe": "shopify://shop_images/shoe-outline-half.png",
+        "image_width": 550,
+        "brand_logo": "shopify://shop_images/Untitled-1_upscaled_1.png",
+        "others_heading": "OTHERS",
+        "left_background": "#363435",
+        "right_background": "#eeeeee",
+        "left_text_color": "#ffffff",
+        "right_text_color": "#333333",
+        "row_height": 85
+      }
+    },
+    "indiacomply": {
+      "type": "indiacomply",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "product-review-integrations",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "custom_css": [
+        ".grid__item {padding-left: 2px;}"
+      ],
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "You may also like",
+        "related_count": 5
+      }
+    },
+    "recentlyviewed": {
+      "type": "recently-viewed",
+      "custom_css": [
+        ".grid__item {padding-left: 2px;}"
+      ],
+      "settings": {
+        "show_section": true,
+        "recent_count": 5
+      }
+    },
+    "collectionreturn": {
+      "type": "product-collection-return",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "comparison",
+    "indiacomply",
+    "reviews",
+    "recommendations",
+    "recentlyviewed",
+    "collectionreturn"
+  ]
+}
