@@ -1374,6 +1374,24 @@
         "blocks": {
           "slide_KdctHa": {
             "type": "slide",
+            "name": "Slide-nye",
+            "disabled": true,
+            "settings": {
+              "desktop_image": "shopify://shop_images/ID_year_end_sale_banner.jpg",
+              "mobile_image": "shopify://shop_images/ID_mobile_banner.jpg",
+              "label": "",
+              "heading": "",
+              "text": "",
+              "button_label": "",
+              "button_link": "https://idcult.com/collections/men-eoss",
+              "text_position": "bottom-right",
+              "text_color": "#ffffff",
+              "overlay_color": "#000000",
+              "overlay_opacity": 0
+            }
+          },
+          "slide_iQpkDA": {
+            "type": "slide",
             "settings": {
               "desktop_image": "shopify://shop_images/Copy_of_desktop.jpg",
               "mobile_image": "shopify://shop_images/Copy_of_mobile_version.jpg",
@@ -1608,6 +1626,7 @@
         },
         "block_order": [
           "slide_KdctHa",
+          "slide_iQpkDA",
           "slide_Ywnx3d",
           "slide_CtAALB",
           "slide_aYA7x7",
