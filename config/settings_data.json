@@ -1375,7 +1375,6 @@
           "slide_KdctHa": {
             "type": "slide",
             "name": "Slide-nye",
-            "disabled": true,
             "settings": {
               "desktop_image": "shopify://shop_images/ID_year_end_sale_banner.jpg",
               "mobile_image": "shopify://shop_images/ID_mobile_banner.jpg",
@@ -1392,6 +1391,7 @@
           },
           "slide_iQpkDA": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "desktop_image": "shopify://shop_images/Copy_of_desktop.jpg",
               "mobile_image": "shopify://shop_images/Copy_of_mobile_version.jpg",
