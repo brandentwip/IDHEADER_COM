@@ -17,7 +17,8 @@
   thumbnail_arrows: section.settings.thumbnail_arrows,
   mobile_layout: section.settings.mobile_layout,
   video_looping: section.settings.enable_video_looping,
-  video_style: section.settings.product_video_style
+  video_style: section.settings.product_video_style,
+  blocks: section.blocks
 -%}
 
 {%- if settings.enable_product_reviews and settings.reviews_layout == 'full' -%}
@@ -39,6 +40,11 @@
 {% schema %}
   {
     "name": "Product pages",
+    "blocks": [
+      {
+        "type": "@app"
+      }
+    ],
     "settings": [
       {
         "type": "select",
