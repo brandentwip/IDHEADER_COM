@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -88,8 +97,6 @@
     },
     "indiacomply": {
       "type": "indiacomply",
-      "blocks": {},
-      "block_order": [],
       "settings": {}
     },
     "reviews": {
@@ -120,6 +127,19 @@
     "collectionreturn": {
       "type": "product-collection-return",
       "settings": {}
+    },
+    "1798547074cb22caaa": {
+      "type": "apps",
+      "blocks": {
+        "indiacomply_product_information_hgT7Xq": {
+          "type": "shopify://apps/indiacomply/blocks/product-information/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "indiacomply_product_information_hgT7Xq"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -130,6 +150,7 @@
     "reviews",
     "recommendations",
     "recentlyviewed",
-    "collectionreturn"
+    "collectionreturn",
+    "1798547074cb22caaa"
   ]
 }
