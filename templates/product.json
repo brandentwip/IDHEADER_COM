@@ -11,6 +11,21 @@
   "sections": {
     "main": {
       "type": "product-template",
+      "blocks": {
+        "indiacomply_price_history_GPyhCA": {
+          "type": "shopify://apps/indiacomply/blocks/price-history/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
+          "settings": {
+            "storefront_layout": "app",
+            "heading_visibility": "auto",
+            "trigger_style": "app",
+            "heading": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "indiacomply_price_history_GPyhCA"
+      ],
       "custom_css": [
         "@media only screen and (max-width: 768px) {variant-swatch-king div.swatch-preset-30037 .star-set-btn {min-width: 100px; line-height: 16.8px; } .offer-badge-outline li {font-size: 1rem; font-weight: 500; margin: 6px 0; line-height: 2; }}",
         "@media only screen and (min-width: 768px) {.product-single__description.rte {text-align: left; padding-left: 8%; }}",
