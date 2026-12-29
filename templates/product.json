@@ -146,7 +146,6 @@
       "blocks": {
         "indiacomply_price_history_6YpHkX": {
           "type": "shopify://apps/indiacomply/blocks/price-history/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
-          "disabled": true,
           "settings": {
             "storefront_layout": "app",
             "heading_visibility": "auto",
