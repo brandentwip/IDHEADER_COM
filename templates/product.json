@@ -140,6 +140,26 @@
         "indiacomply_product_information_hgT7Xq"
       ],
       "settings": {}
+    },
+    "17985487081fdd2200": {
+      "type": "apps",
+      "blocks": {
+        "indiacomply_price_history_6YpHkX": {
+          "type": "shopify://apps/indiacomply/blocks/price-history/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
+          "disabled": true,
+          "settings": {
+            "storefront_layout": "app",
+            "heading_visibility": "auto",
+            "trigger_style": "app",
+            "heading": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "indiacomply_price_history_6YpHkX"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -151,6 +171,7 @@
     "recommendations",
     "recentlyviewed",
     "collectionreturn",
-    "1798547074cb22caaa"
+    "1798547074cb22caaa",
+    "17985487081fdd2200"
   ]
 }
