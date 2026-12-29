@@ -48,6 +48,19 @@
       "type": "product-story",
       "settings": {}
     },
+    "1798547074cb22caaa": {
+      "type": "apps",
+      "blocks": {
+        "indiacomply_product_information_hgT7Xq": {
+          "type": "shopify://apps/indiacomply/blocks/product-information/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "indiacomply_product_information_hgT7Xq"
+      ],
+      "settings": {}
+    },
     "comparison": {
       "type": "Comparison-table",
       "blocks": {
@@ -110,10 +123,6 @@
         "row_height": 85
       }
     },
-    "indiacomply": {
-      "type": "indiacomply",
-      "settings": {}
-    },
     "reviews": {
       "type": "product-review-integrations",
       "settings": {}
@@ -142,51 +151,16 @@
     "collectionreturn": {
       "type": "product-collection-return",
       "settings": {}
-    },
-    "1798547074cb22caaa": {
-      "type": "apps",
-      "blocks": {
-        "indiacomply_product_information_hgT7Xq": {
-          "type": "shopify://apps/indiacomply/blocks/product-information/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "indiacomply_product_information_hgT7Xq"
-      ],
-      "settings": {}
-    },
-    "17985487081fdd2200": {
-      "type": "apps",
-      "blocks": {
-        "indiacomply_price_history_6YpHkX": {
-          "type": "shopify://apps/indiacomply/blocks/price-history/01a1f3bd-0ad7-737b-8d96-3726bc2c0ab5",
-          "settings": {
-            "storefront_layout": "app",
-            "heading_visibility": "auto",
-            "trigger_style": "app",
-            "heading": "",
-            "button_label": ""
-          }
-        }
-      },
-      "block_order": [
-        "indiacomply_price_history_6YpHkX"
-      ],
-      "disabled": true,
-      "settings": {}
     }
   },
   "order": [
     "main",
     "story",
+    "1798547074cb22caaa",
     "comparison",
-    "indiacomply",
     "reviews",
     "recommendations",
     "recentlyviewed",
-    "collectionreturn",
-    "1798547074cb22caaa",
-    "17985487081fdd2200"
+    "collectionreturn"
   ]
 }
